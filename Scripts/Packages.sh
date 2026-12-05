@@ -39,6 +39,18 @@ UPDATE_PACKAGE() {
 # 1. NSS 硬件流控脚本 (nss.qos / nss-zk.qos)
 UPDATE_PACKAGE "sqm-scripts-nss" "qosmio/sqm-scripts-nss" "main"
 
+# 2. OpenClash
+UPDATE_PACKAGE "luci-app-openclash" "vernesong/OpenClash" "dev" "pkg"
+
+# 3. Argon 主题（官方 v3）
+UPDATE_PACKAGE "argon" "jerrykuku/luci-theme-argon" "v3.1.1"
+
+# 4. AX9000 风扇/灯效控制
+UPDATE_PACKAGE "luci-app-ax900-hardware" "nixevol/Ax9000WRTBuild" "main" "pkg"
+
+# 5. rtp2httpd（不在官方 feed）
+UPDATE_PACKAGE "rtp2httpd" "stackia/rtp2httpd" "main" "pkg"
+
 # 2. 打入 AX9000 专属补丁（不死 U-Boot initramfs 产物修复 + ath11k NSS 跨频漫游防断流修复）
 echo "=== Applying AX9000 target & ath11k NSS roaming patches ==="
 for p in "$GITHUB_WORKSPACE"/Patches/target/*.patch; do

@@ -23,8 +23,6 @@ fi
 
 # 3. Preserve custom LEDs and unlocked 160MHz BDF across sysupgrades
 for p in \
-	/usr/sbin/ax9000-leds \
-	/etc/init.d/ax9000-leds \
 	/lib/firmware/ath11k/QCN9074/hw1.0/board-2.bin
 do
 	grep -qx "$p" /etc/sysupgrade.conf 2>/dev/null || echo "$p" >> /etc/sysupgrade.conf

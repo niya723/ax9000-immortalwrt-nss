@@ -37,6 +37,16 @@ if [ -d "$GITHUB_WORKSPACE/Files" ]; then
 	chmod +x ./files/usr/sbin/* ./files/etc/init.d/* ./files/etc/uci-defaults/* 2>/dev/null || true
 fi
 
+# 预下载 OpenClash arm64 Mihomo 内核
+echo "Pre-downloading OpenClash arm64 Meta (mihomo) core..."
+mkdir -p ./files/etc/openclash/core
+curl -fSL --connect-timeout 30 --retry 3 \
+	"https://raw.githubusercontent.com/vernesong/OpenClash/core/master/meta/clash-linux-arm64.tar.gz" \
+	-o /tmp/clash_meta.tar.gz
+tar -xzf /tmp/clash_meta.tar.gz -C /tmp clash
+install -m 0755 /tmp/clash ./files/etc/openclash/core/clash_meta
+rm -f /tmp/clash_meta.tar.gz /tmp/clash
+
 # 6. 写入核心编译配置
 cat "$GITHUB_WORKSPACE/Config/AX9000-NSS.txt" >> ./.config
 

@@ -34,8 +34,6 @@ REQUIRED_SYMBOLS=(
 
 REQUIRED_FILES=(
 	"$GITHUB_WORKSPACE/wrt/files/lib/firmware/ath11k/QCN9074/hw1.0/board-2.bin"
-	"$GITHUB_WORKSPACE/wrt/files/usr/sbin/ax9000-leds"
-	"$GITHUB_WORKSPACE/wrt/files/etc/init.d/ax9000-leds"
 	"$GITHUB_WORKSPACE/wrt/files/etc/uci-defaults/96-ax9000-leds-setup"
 	"$GITHUB_WORKSPACE/wrt/files/etc/uci-defaults/98-ax9000-nss-compat"
 )

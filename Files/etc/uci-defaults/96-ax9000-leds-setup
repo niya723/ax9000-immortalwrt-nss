@@ -33,5 +33,4 @@ if ! uci show system 2>/dev/null | grep -q "90000.mdio-1:18:green:wan"; then
 	uci commit system
 fi
 
-/etc/init.d/ax9000-leds enable 2>/dev/null || true
 exit 0
